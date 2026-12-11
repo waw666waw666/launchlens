@@ -1,0 +1,21 @@
+# Secrets (NEVER commit real CoinGecko API keys!)
+.env
+.env.*
+!.env.example
+*.pem
+
+# Python / tests / caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+
+# Scratch / OS
+scratch/
+*.tmp
+.DS_Store
+Thumbs.db

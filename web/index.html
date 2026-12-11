@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LaunchLens — Solana Launchpad Survival &amp; SOL Treasury Data Desk</title>
+  <meta name="description" content="Editorial data-journalism studio analyzing Solana launchpad liquidity survival, public SOL treasury cost-basis risk, and live embeddable writer charts." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23FAF9F5' stroke='%230E1116' stroke-width='2'/%3E%3Crect x='4' y='5' width='24' height='3' fill='%23C83E2B'/%3E%3Cpath d='M8 23V11h3v9.2h6.5V23H8zm10.5 0V15h3v8h-3zm4-5.5V11h3v6.5h-3z' fill='%230E1116'/%3E%3C/svg%3E" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("launchlens_theme");
+        var theme = saved === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (_err) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="editorial-shell" id="app-shell">
+    <header class="masthead" role="banner">
+      <div class="masthead-left">
+        <div class="brand-lockup">
+          <span class="brand-rule" aria-hidden="true"></span>
+          <span class="brand-wordmark">LaunchLens</span>
+          <span class="brand-kicker">SOLANA DATA DESK</span>
+        </div>
+      </div>
+
+      <nav class="section-tabs" role="tablist" aria-label="Editorial Desk Sections">
+        <button type="button" class="section-tab is-active" role="tab" id="tab-survival" aria-selected="true" aria-controls="view-survival" data-view="survival">
+          Launchpad Survival
+        </button>
+        <button type="button" class="section-tab" role="tab" id="tab-treasury" aria-selected="false" aria-controls="view-treasury" data-view="treasury">
+          SOL Treasury Risk
+        </button>
+        <button type="button" class="section-tab" role="tab" id="tab-embeds" aria-selected="false" aria-controls="view-embeds" data-view="embeds">
+          Embeds &amp; Brief
+        </button>
+      </nav>
+
+      <div class="masthead-right">
+        <div class="telemetry-strip" aria-label="Live Market and Chain Telemetry">
+          <div class="telemetry-item">
+            <span class="telemetry-label">SOL</span>
+            <span class="telemetry-val mono" id="masthead-sol-spot">--</span>
+          </div>
+          <span class="v-rule" aria-hidden="true"></span>
+          <div class="telemetry-item">
+            <span class="telemetry-label">SLOT</span>
+            <span class="telemetry-val mono" id="masthead-slot">--</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn-ghost btn-icon-only" id="btn-refresh" aria-label="Reload live study data">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12a9 9 0 0 0-15.3-6.4L3 8" />
+            <path d="M3 3v5h5" />
+            <path d="M3 12a9 9 0 0 0 15.3 6.4L21 16" />
+            <path d="M21 21v-5h-5" />
+          </svg>
+        </button>
+
+        <button type="button" class="btn-ghost btn-theme" id="btn-theme-toggle" aria-label="Switch reading room theme">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+          </svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.9 4.9 1.4 1.4" />
+            <path d="m17.7 17.7 1.4 1.4" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.3 17.7-1.4 1.4" />
+            <path d="m19.1 4.9-1.4 1.4" />
+          </svg>
+          <span id="theme-toggle-label">Dark</span>
+        </button>
+
+        <a class="btn-primary" href="/api/export/csv" download="launchlens-solana-study.csv">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12" />
+            <path d="m7 10 5 5 5-5" />
+            <path d="M4 19h16" />
+          </svg>
+          <span>Export CSV</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="status-banner is-hidden" id="error-banner" role="alert">
+      <div class="status-banner-copy">
+        <span class="kicker">DATA FEED INTERRUPTION</span>
+        <span id="error-banner-text">Unable to reach the LaunchLens API.</span>
+      </div>
+      <button type="button" class="btn-ghost btn-sm" id="btn-retry-load">Retry Fetch</button>
+    </div>
+
+    <main class="desk-stage" id="desk-stage">
+      <!-- ==================== VIEW 1: LAUNCHPAD SURVIVAL ==================== -->
+      <section class="desk-view is-active" id="view-survival" role="tabpanel" aria-labelledby="tab-survival">
+        <div class="lead-banner">
+          <div class="lead-story">
+            <div class="kicker-row">
+              <span class="kicker kicker-accent">SPECIAL REPORT</span>
+              <span class="kicker-sep">/</span>
+              <span class="kicker">SOLANA LAUNCHPAD LIQUIDITY AUDIT</span>
+              <span class="verified-stamp" id="survival-rpc-stamp">
+                <span class="verified-dot" aria-hidden="true"></span>
+                <span>SOLANA MAINNET RPC VERIFIED</span>
+              </span>
+            </div>
+            <h1 class="lead-headline" id="survival-headline">Loading Solana launchpad survival study...</h1>
+            <p class="lead-deck" id="survival-deck">Auditing live pool reserves, buy-sell pressure, and on-chain account verification across Solana launchpads.</p>
+          </div>
+
+          <div class="kpi-strip" aria-label="Launchpad Study Key Metrics">
+            <div class="kpi-cell">
+              <div class="kpi-label">Pools Audited</div>
+              <div class="kpi-value mono" id="kpi-total-pools">--</div>
+              <div class="kpi-sub" id="kpi-verified-pools">-- on-chain verified</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label">&gt;= $10K Survival</div>
+              <div class="kpi-value mono tone-cobalt" id="kpi-survival-10k">--</div>
+              <div class="kpi-sub" id="kpi-survival-50k">-- &gt;= $50K depth</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label">Graduated Lift</div>
+              <div class="kpi-value mono tone-accent" id="kpi-grad-lift">--</div>
+              <div class="kpi-sub">Graduated vs curve</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label">Dump Alerts</div>
+              <div class="kpi-value mono tone-warning" id="kpi-dump-alerts">--</div>
+              <div class="kpi-sub" id="kpi-dump-share">Collapse / low buy flow</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="editorial-spread spread-survival">
+          <div class="spread-col spread-col-left">
+            <div class="exhibit exhibit-primary">
+              <div class="exhibit-header">
+                <div>
+                  <div class="kicker">EXHIBIT 1  /  VENUE SURVIVAL BENCHMARK</div>
+                  <h2 class="exhibit-title">Liquidity Survival Rate (&gt;= $10K vs &gt;= $50K) by Solana Launchpad</h2>
+                </div>
+                <div class="exhibit-legend">
+                  <span class="legend-item"><span class="swatch swatch-cobalt"></span>&gt;= $10K</span>
+                  <span class="legend-item"><span class="swatch swatch-accent"></span>&gt;= $50K</span>
+                  <span class="legend-hint">Click venue to filter ledger</span>
+                </div>
+              </div>
+              <div class="chart-frame" id="chart-launchpads" aria-label="Liquidity survival rate by launchpad chart"></div>
+            </div>
+
+            <div class="exhibit exhibit-secondary">
+              <div class="exhibit-header">
+                <div>
+                  <div class="kicker">EXHIBIT 2  /  COHORT LIFECYCLE DECAY</div>
+                  <h2 class="exhibit-title">Age-Bucket Liquidity Retention &amp; Buy-Pressure Decay</h2>
+                </div>
+                <div class="exhibit-legend">
+                  <span class="legend-item"><span class="swatch swatch-cobalt"></span>&gt;= $10K %</span>
+                  <span class="legend-item"><span class="swatch swatch-accent"></span>&gt;= $50K %</span>
+                  <span class="legend-item"><span class="swatch swatch-line"></span>Avg Buy Ratio %</span>
+                </div>
+              </div>
+              <div class="chart-frame" id="chart-age-buckets" aria-label="Age-bucket liquidity retention and buy ratio decay chart"></div>
+            </div>
+          </div>
+
+          <div class="spread-col spread-col-right">
+            <div class="ledger-header">
+              <div class="ledger-title-row">
+                <div>
+                  <div class="kicker">LIVE COHORT LEDGER</div>
+                  <h2 class="exhibit-title">Audited Solana Launchpad Pools</h2>
+                </div>
+                <span class="match-counter mono" id="pool-match-counter">0 / 0 pools</span>
+              </div>
+
+              <div class="pill-bar" id="launchpad-filter-pills" role="group" aria-label="Filter pools by launchpad"></div>
+
+              <div class="filter-toolbar">
+                <div class="search-field">
+                  <svg class="icon search-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="m20 20-3.5-3.5" />
+                  </svg>
+                  <input type="text" id="pool-search-input" class="text-input" placeholder="Search symbol, pool name, or address..." autocomplete="off" spellcheck="false" />
+                </div>
+                <button type="button" class="pill-btn pill-alert-toggle" id="btn-dump-only" aria-pressed="false">
+                  Dump Alerts Only
+                </button>
+                <button type="button" class="btn-ghost btn-sm" id="btn-pool-clear" disabled>Clear</button>
+              </div>
+            </div>
+
+            <div class="table-scroll" id="pool-table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th class="col-left">Pool / Venue</th>
+                    <th class="col-right">Age</th>
+                    <th class="col-right">Reserve</th>
+                    <th class="col-right">24h Vol</th>
+                    <th class="col-right">Buy %</th>
+                    <th class="col-right">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="pool-table-body">
+                  <tr><td colspan="6" class="empty-cell">Loading live Solana cohort ledger...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: SOL TREASURY RISK ==================== -->
+      <section class="desk-view" id="view-treasury" role="tabpanel" aria-labelledby="tab-treasury">
+        <div class="lead-banner lead-banner-treasury">
+          <div class="lead-story treasury-control-col">
+            <div class="kicker-row">
+              <span class="kicker kicker-accent">BALANCE-SHEET STRESS TEST</span>
+              <span class="kicker-sep">/</span>
+              <span class="kicker">COINGECKO PUBLIC SOL TREASURIES</span>
+              <span class="macro-context mono" id="treasury-macro-context">BTC --  |  ETH --</span>
+            </div>
+            <h1 class="lead-headline" id="treasury-headline">Loading public SOL treasury registry...</h1>
+
+            <div class="stress-strip">
+              <div class="slider-block">
+                <div class="slider-label-row">
+                  <label class="slider-label" for="sol-stress-slider">Interactive SOL Price Stress Test</label>
+                  <span class="slider-readout mono" id="slider-price-readout">$--</span>
+                </div>
+                <div class="slider-track-row">
+                  <span class="slider-bound mono">$25</span>
+                  <input type="range" id="sol-stress-slider" class="editorial-slider" min="25" max="200" step="1" value="85" aria-label="Simulated SOL price in USD" />
+                  <span class="slider-bound mono">$200</span>
+                </div>
+              </div>
+              <div class="scenario-pills" id="treasury-scenario-pills" role="group" aria-label="SOL price stress-test presets">
+                <button type="button" class="pill-btn" data-scenario="crash">-30% Crash</button>
+                <button type="button" class="pill-btn is-active" data-scenario="spot">Live Spot</button>
+                <button type="button" class="pill-btn" data-scenario="rally">$120 Rally</button>
+                <button type="button" class="pill-btn" data-scenario="bull">$200 Bull</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-strip" aria-label="Public SOL Treasury Key Metrics">
+            <div class="kpi-cell">
+              <div class="kpi-label">Simulated SOL</div>
+              <div class="kpi-value mono" id="kpi-sim-sol">--</div>
+              <div class="kpi-sub" id="kpi-sim-delta">Live CoinGecko spot</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label">24-Firm Holdings</div>
+              <div class="kpi-value mono tone-cobalt" id="kpi-treasury-val">--</div>
+              <div class="kpi-sub" id="kpi-treasury-sol">-- SOL</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label">Disclosed PnL</div>
+              <div class="kpi-value mono" id="kpi-disclosed-pnl">--</div>
+              <div class="kpi-sub" id="kpi-disclosed-pnl-pct">-- vs entry cost</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label">Underwater Firms</div>
+              <div class="kpi-value mono tone-accent" id="kpi-underwater-count">--</div>
+              <div class="kpi-sub" id="kpi-cost-split">-- undisclosed</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="editorial-spread spread-treasury">
+          <div class="spread-col spread-col-left">
+            <div class="exhibit exhibit-treasury-chart">
+              <div class="exhibit-header">
+                <div>
+                  <div class="kicker">EXHIBIT 3  /  DISCLOSED COST-BASIS EXPOSURE</div>
+                  <h2 class="exhibit-title">Entry Cost vs. Simulated Value (Disclosed Public SOL Holders)</h2>
+                </div>
+                <div class="exhibit-legend">
+                  <span class="legend-item"><span class="swatch swatch-entry"></span>Entry Cost</span>
+                  <span class="legend-item"><span class="swatch swatch-accent"></span>Underwater</span>
+                  <span class="legend-item"><span class="swatch swatch-positive"></span>Above Cost</span>
+                </div>
+              </div>
+              <div class="chart-frame" id="chart-treasury" aria-label="Disclosed-cost SOL treasuries comparison chart"></div>
+              <p class="methodology-note">
+                <strong>Zero-fabrication rule:</strong> Only public companies reporting verified entry cost in CoinGecko's treasury registry are scored for PnL and breakeven SOL price. Undisclosed holders retain exact SOL balances without synthetic cost assumptions.
+              </p>
+            </div>
+
+            <div class="exhibit exhibit-narrative">
+              <div class="exhibit-header">
+                <div>
+                  <div class="kicker">EXHIBIT 4  /  SOLANA SECTOR PULSE</div>
+                  <h2 class="exhibit-title">Narrative Market Cap &amp; 24h Momentum</h2>
+                </div>
+                <div class="exhibit-legend">
+                  <span class="legend-hint">Vol / MCap turnover &amp; 24h delta</span>
+                </div>
+              </div>
+              <div class="narrative-list" id="narrative-pulse-list"></div>
+            </div>
+          </div>
+
+          <div class="spread-col spread-col-right">
+            <div class="ledger-header">
+              <div class="ledger-title-row">
+                <div>
+                  <div class="kicker">CORPORATE TREASURY REGISTRY</div>
+                  <h2 class="exhibit-title">All Public SOL Treasury Companies</h2>
+                </div>
+                <span class="match-counter mono" id="treasury-match-counter">0 / 0 firms</span>
+              </div>
+
+              <div class="filter-toolbar filter-toolbar-treasury">
+                <div class="pill-bar" id="treasury-status-pills" role="group" aria-label="Filter companies by cost basis status">
+                  <button type="button" class="pill-btn is-active" data-status="all">All</button>
+                  <button type="button" class="pill-btn" data-status="disclosed">Disclosed Cost</button>
+                  <button type="button" class="pill-btn" data-status="undisclosed">Undisclosed Cost</button>
+                  <button type="button" class="pill-btn" data-status="exited">Exited</button>
+                </div>
+                <div class="toolbar-right-group">
+                  <div class="search-field search-field-compact">
+                    <svg class="icon search-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="11" cy="11" r="7" />
+                      <path d="m20 20-3.5-3.5" />
+                    </svg>
+                    <input type="text" id="treasury-search-input" class="text-input" placeholder="Search firm or ticker..." autocomplete="off" spellcheck="false" />
+                  </div>
+                  <button type="button" class="btn-ghost btn-sm" id="btn-treasury-clear" disabled>Clear</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-scroll" id="treasury-table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th class="col-left">Company</th>
+                    <th class="col-right">SOL Held</th>
+                    <th class="col-right">% Supply</th>
+                    <th class="col-right">Value</th>
+                    <th class="col-right">Avg Entry</th>
+                    <th class="col-right">Unrealized PnL</th>
+                    <th class="col-right">Breakeven</th>
+                  </tr>
+                </thead>
+                <tbody id="treasury-table-body">
+                  <tr><td colspan="7" class="empty-cell">Loading public SOL treasury companies...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: EMBEDS & BRIEF ==================== -->
+      <section class="desk-view" id="view-embeds" role="tabpanel" aria-labelledby="tab-embeds">
+        <div class="lead-banner lead-banner-compact">
+          <div class="lead-story">
+            <div class="kicker-row">
+              <span class="kicker kicker-accent">WRITER PUBLISHING DESK</span>
+              <span class="kicker-sep">/</span>
+              <span class="kicker">DROP-IN IFRAMES, 1200x675 SOCIAL CARDS &amp; GROUNDED BRIEF</span>
+            </div>
+            <h1 class="lead-headline lead-headline-sm" id="brief-headline">Live embeddable charts and grounded Solana research copy</h1>
+          </div>
+          <div class="brief-meta-strip">
+            <div class="meta-pair">
+              <span class="meta-label">Generated</span>
+              <span class="meta-val mono" id="brief-generated-at">--</span>
+            </div>
+            <span class="v-rule" aria-hidden="true"></span>
+            <div class="meta-pair">
+              <span class="meta-label">Stress SOL</span>
+              <span class="meta-val mono" id="brief-sol-context">--</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="editorial-spread spread-embeds">
+          <div class="spread-col spread-col-left embed-studio-col">
+            <div class="embed-controls-top">
+              <div class="pill-bar" id="embed-card-tabs" role="tablist" aria-label="Select embeddable writer card">
+                <button type="button" class="pill-btn is-active" role="tab" aria-selected="true" data-card="launchpad_survival">Launchpad Survival Card</button>
+                <button type="button" class="pill-btn" role="tab" aria-selected="false" data-card="treasury_risk">SOL Treasury Risk Card</button>
+                <button type="button" class="pill-btn" role="tab" aria-selected="false" data-card="narrative_pulse">Narrative Pulse Card</button>
+              </div>
+              <div class="segment-toggle" role="group" aria-label="Preview format">
+                <button type="button" class="segment-btn is-active" id="btn-preview-iframe" data-mode="iframe">Live &lt;iframe&gt;</button>
+                <button type="button" class="segment-btn" id="btn-preview-png" data-mode="png">1200x675 PNG</button>
+              </div>
+            </div>
+
+            <div class="preview-stage" id="embed-preview-stage">
+              <iframe id="embed-live-iframe" class="embed-iframe" src="about:blank" aria-label="Live interactive writer chart embed preview"></iframe>
+              <img id="embed-live-png" class="embed-png is-hidden" src="" alt="Publication 1200x675 social share card preview" />
+            </div>
+
+            <div class="distribution-bar">
+              <button type="button" class="btn-ink btn-sm" id="btn-copy-iframe">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="9" y="9" width="12" height="12" rx="1.5" />
+                  <path d="M5 15H4a1.5 1.5 0 0 1-1.5-1.5V4A1.5 1.5 0 0 1 4 2.5h9.5A1.5 1.5 0 0 1 15 4v1" />
+                </svg>
+                <span>Copy &lt;iframe&gt; HTML</span>
+              </button>
+              <button type="button" class="btn-ghost btn-sm" id="btn-copy-markdown">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 7h16" />
+                  <path d="M4 12h16" />
+                  <path d="M4 17h10" />
+                </svg>
+                <span>Copy Markdown Embed</span>
+              </button>
+              <a class="btn-ghost btn-sm" id="btn-download-png" href="/api/cards/launchpad_survival.png" download="launchlens-launchpad_survival.png">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3v12" />
+                  <path d="m7 10 5 5 5-5" />
+                  <path d="M4 19h16" />
+                </svg>
+                <span>Download 1200x675 PNG</span>
+              </a>
+              <a class="btn-ghost btn-sm" id="btn-open-embed" href="/embed/launchpad_survival" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M14 4h6v6" />
+                  <path d="M10 14 20 4" />
+                  <path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+                </svg>
+                <span>Open Standalone Embed</span>
+              </a>
+            </div>
+
+            <div class="snippet-box">
+              <div class="snippet-header">
+                <span class="kicker" id="snippet-label">EMBED CODE  /  RESPONSIVE IFRAME HTML</span>
+                <div class="snippet-mode-links">
+                  <button type="button" class="text-btn is-active" id="btn-snippet-html" data-snippet="iframe">HTML</button>
+                  <span class="kicker-sep">/</span>
+                  <button type="button" class="text-btn" id="btn-snippet-md" data-snippet="markdown">Markdown</button>
+                </div>
+              </div>
+              <pre class="snippet-code mono" id="embed-snippet-code">Loading embed code...</pre>
+            </div>
+          </div>
+
+          <div class="spread-col spread-col-right publish-desk-col">
+            <div class="publish-header">
+              <div class="segment-toggle" role="tablist" aria-label="Publishing copy format">
+                <button type="button" class="segment-btn is-active" role="tab" aria-selected="true" id="btn-copy-mode-thread" data-pub="thread">X Thread (5 Posts)</button>
+                <button type="button" class="segment-btn" role="tab" aria-selected="false" id="btn-copy-mode-brief" data-pub="brief">Weekly Research Brief (Markdown)</button>
+              </div>
+              <button type="button" class="btn-ink btn-sm" id="btn-copy-publish-all">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="9" y="9" width="12" height="12" rx="1.5" />
+                  <path d="M5 15H4a1.5 1.5 0 0 1-1.5-1.5V4A1.5 1.5 0 0 1 4 2.5h9.5A1.5 1.5 0 0 1 15 4v1" />
+                </svg>
+                <span id="copy-publish-all-label">Copy Full Thread</span>
+              </button>
+            </div>
+
+            <div class="publish-scroll" id="publish-scroll">
+              <div id="x-thread-pane" class="thread-list"></div>
+              <div id="weekly-brief-pane" class="brief-pane is-hidden">
+                <div class="brief-insights-block" id="brief-key-insights"></div>
+                <div class="brief-markdown-header">
+                  <span class="kicker">SUBSTACK / GHOST MARKDOWN SOURCE</span>
+                  <span class="mono brief-word-count" id="brief-word-count">-- words</span>
+                </div>
+                <pre class="brief-markdown-pre mono" id="brief-markdown-text"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="colophon" role="contentinfo">
+      <div class="colophon-left">
+        <span class="colophon-brand">LaunchLens</span>
+        <span class="colophon-sep">|</span>
+        <span class="colophon-meta mono" id="colophon-tier">API: --</span>
+        <span class="colophon-sep">|</span>
+        <span class="colophon-meta mono" id="colophon-captured">Captured: --</span>
+      </div>
+      <div class="colophon-right">
+        <a class="attribution-link" href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">Data provided by CoinGecko</a>
+        <span class="colophon-sep">|</span>
+        <a class="attribution-link" href="https://www.geckoterminal.com" target="_blank" rel="noopener noreferrer">On-chain data provided by GeckoTerminal</a>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

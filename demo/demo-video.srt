@@ -1,0 +1,149 @@
+1
+00:00:00,600 --> 00:00:02,048
+Charts show prices.
+
+2
+00:00:02,068 --> 00:00:03,926
+LaunchLens shows what the numbers mean.
+
+3
+00:00:03,946 --> 00:00:08,657
+It is an open-source Solana data desk
+powered by CoinGecko and GeckoTerminal,
+
+4
+00:00:08,697 --> 00:00:11,823
+built to be original,
+accurate, and ready to share.
+
+5
+00:00:12,778 --> 00:00:20,836
+On Launchpad Survival, we audit 120
+live Solana pools across 6 launchpads,
+
+6
+00:00:20,876 --> 00:00:25,441
+all 120 RPC-verified at Slot #477,257,898.
+
+7
+00:00:25,461 --> 00:00:32,202
+Only 13.3% hold $10K, and just 7.5% hold $50K.
+
+8
+00:00:33,164 --> 00:00:35,862
+Exhibit 1 exposes the graduation cliff.
+
+9
+00:00:35,882 --> 00:00:41,104
+PumpSwap reaches 60% survival
+and a $29.8K median reserve,
+
+10
+00:00:41,144 --> 00:00:43,688
+a 14.26x lift over Pump.fun,
+
+11
+00:00:43,728 --> 00:00:49,971
+LaunchLab, and Meteora DBC at 0%,
+while 16 pools trigger dump alerts.
+
+12
+00:00:50,934 --> 00:01:00,793
+24 public firms, 22 active, hold 18.82M SOL,
+worth $1.26B, 3.17% of supply.
+
+13
+00:01:00,813 --> 00:01:10,977
+At $67.22, all 8 disclosed firms sit
+underwater by 60.65%, minus $567.66M.
+
+14
+00:01:10,997 --> 00:01:15,895
+At $120, 6 stay underwater; at $200, only 1.
+
+15
+00:01:16,864 --> 00:01:29,142
+Solana Company sits down 69.5%, breakeven $220.44;
+Upexi is down 55.1% at $149.71.
+
+16
+00:01:29,162 --> 00:01:31,384
+14 active undisclosed firms,
+
+17
+00:01:31,424 --> 00:01:37,513
+led by Forward Industries at 8.73M SOL
+and DeFi Development Corp at 2.60M,
+
+18
+00:01:37,553 --> 00:01:40,155
+never get fabricated cost basis.
+
+19
+00:01:41,114 --> 00:01:42,399
+Built to be shared.
+
+20
+00:01:42,419 --> 00:01:45,850
+In the Writer Studio, drop live
+responsive iframes straight into any article
+
+21
+00:01:45,890 --> 00:01:49,078
+with one-click HTML or Markdown copy.
+
+22
+00:01:49,098 --> 00:01:53,953
+Beside it sits a 5-post X thread
+strictly under 280 characters per post,
+
+23
+00:01:53,993 --> 00:01:56,285
+grounded in verified live metrics.
+
+24
+00:01:57,252 --> 00:02:03,665
+Switch to PNG mode for crisp 1200x675
+social cards ready for X and newsletters.
+
+25
+00:02:03,685 --> 00:02:06,715
+Paired with a deterministic
+Substack Markdown brief,
+
+26
+00:02:06,755 --> 00:02:09,516
+every table and sector signal ships instantly,
+
+27
+00:02:09,556 --> 00:02:12,015
+led by Solana Meme at 35% daily turnover.
+
+28
+00:02:12,982 --> 00:02:15,668
+Warm Newsprint pairs with
+a full Dark Reading Room.
+
+29
+00:02:15,688 --> 00:02:21,923
+LaunchLens runs zero-key by default
+with automatic Demo or Pro API upgrade,
+
+30
+00:02:21,963 --> 00:02:26,413
+RFC 4180 CSV export, and
+33/33 offline tests passing.
+
+31
+00:02:27,368 --> 00:02:30,345
+120 verified pools, 24 public treasuries,
+
+32
+00:02:30,385 --> 00:02:34,167
+live embeds, and social cards
+via launchlens-server.
+
+33
+00:02:34,187 --> 00:02:38,509
+Open-source MIT, with CoinGecko
+and GeckoTerminal attribution.

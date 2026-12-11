@@ -1,0 +1,162 @@
+# LaunchLens Solana Launchpad Liquidity Survival & Public Treasury Dataset
+# Data provided by CoinGecko (https://www.coingecko.com/en/api) | On-chain data provided by GeckoTerminal (https://www.geckoterminal.com)
+# Captured At UTC: 2026-12-04T05:35:28Z | Solana Mainnet Slot: 477257898 | Live SOL/USD: $67.22
+
+[LAUNCHPAD_COHORTS]
+launchpad_id,label,stage,pool_count,verified_count,median_reserve_usd,mean_reserve_usd,max_reserve_usd,survival_10k_count,survival_10k_pct,survival_50k_count,survival_50k_pct,total_volume_24h_usd,median_age_hours,avg_buy_ratio_pct,dump_alert_count,dump_alert_pct
+new_pools,Solana New Pools,Fresh Launches,20,20,1680.04,4577.22,28642.49,3,15.0,0,0.0,47300.17,0.07,62.6,3,15.0
+pump-fun,Pump.fun,Bonding Curve,20,20,2088.44,2108.29,9074.97,0,0.0,0,0.0,2697007.99,9.16,51.0,5,25.0
+pumpswap,PumpSwap,Graduated AMM,20,20,29775.27,493285.97,4570987.94,12,60.0,8,40.0,106964497.07,25.86,63.9,5,25.0
+raydium-launchlab,Raydium LaunchLab,Launchpad Curve,20,20,2003.62,2208.08,4780.91,0,0.0,0,0.0,551454.91,6.61,55.7,3,15.0
+meteora-dbc,Meteora DBC,Dynamic Bonding Curve,20,20,0.0,142.08,2841.59,0,0.0,0,0.0,309778.43,12.8,49.4,0,0.0
+letsbonk-fun,LetsBonk.fun,Community Launchpad,20,20,1899.58,3015109.75,60270642.44,1,5.0,1,5.0,379447.28,8.64,53.0,0,0.0
+
+[PUBLIC_SOL_TREASURIES]
+name,symbol,country,holdings_sol,cost_basis_status,entry_value_usd,avg_cost_per_sol,current_value_usd,unrealized_pnl_usd,unrealized_pnl_pct,breakeven_sol_price,rally_needed_pct,pct_of_total_supply
+Forward Industries,FWDI.US,US,8727694.0,undisclosed,,,586251594.15,,,,,1.472
+DeFi Development Corp.,DFDV.US,US,2600948.0,undisclosed,,,174709368.97,,,,,0.439
+Upexi,UPXI.US,US,2173204.0,disclosed,325341218.0,149.71,145977197.35,-179364020.65,-55.13,149.71,122.72,0.367
+Solana Company,HSDT.US,US,2064717.0,disclosed,455149000.0,220.44,138689971.57,-316459028.43,-69.53,220.44,227.94,0.348
+Galaxy Digital Holdings Ltd,GLXY.US,US,760835.0,disclosed,96870000.0,127.32,51106366.89,-45763633.11,-47.24,127.32,89.41,0.128
+Yueda Digital Holding,YDKG.US,KY,749965.0,undisclosed,,,50376213.56,,,,,0.126
+SOL Strategies,HODL.CN,CA,533040.0,undisclosed,,,35805053.4,,,,,0.09
+Phoenix Group PLC,PHX.AD,AE,508074.0,undisclosed,,,34128051.75,,,,,0.086
+BitGo Holdings,BTGO.US,US,318375.0,disclosed,34833000.0,109.41,21385700.65,-13447299.35,-38.61,109.41,62.76,0.054
+DeFi Technologies,DEFI.NE,CA,61000.0,undisclosed,,,4097456.58,,,,,0.01
+KIDZ AI Inc (formerly Classover Holdings),KIDZ.US,US,57793.0,disclosed,8550000.0,147.94,3882037.84,-4667962.16,-54.6,147.94,120.08,0.01
+WIZE Inc (formerly Mobcast Holdings Inc.),3664.T,JP,50811.67,disclosed,5796190.66,114.07,3413092.0,-2383098.66,-41.11,114.07,69.7,0.009
+SOLAI Limited (formerly BIT Mining),SLAI.US,US,44412.0,undisclosed,,,2983217.08,,,,,0.007
+Torrent Capital,TORR.V,CA,40039.0,disclosed,6483925.95,161.94,2689476.46,-3794449.49,-58.52,161.94,140.91,0.007
+Neptune Digital Assets,NDA.V,CA,33312.0,undisclosed,,,2237614.32,,,,,0.006
+Exodus Movement,EXOD.US,US,20673.0,undisclosed,,,1388634.75,,,,,0.003
+DigitalX,DCC.AX,AU,20423.0,undisclosed,,,1371841.9,,,,,0.003
+"Linekong Interactive Group Co., Ltd",8267.HK,CN,18205.0,disclosed,3003825.0,165.0,1222855.69,-1780969.31,-59.29,165.0,145.46,0.003
+The Brooker Group,BTC.BK,TH,14706.0,undisclosed,,,987822.89,,,,,0.002
+DevvStream,DEVS,CA,12127.64,undisclosed,,,814630.79,,,,,0.002
+Lion Group Holding,LGHL.US,SG,10820.0,undisclosed,,,726794.76,,,,,0.002
+Pioneer AI Foundry Inc,JPEG.NE,CA,1321.07,undisclosed,,,88738.15,,,,,0.0
+Remixpoint,3825.T,JP,0.0,exited,,,0.0,,,,,0.0
+SkyAI Inc (formerly Sharps Technology),SKYA.US,US,0.0,exited,,,0.0,,,,,0.0
+
+[VERIFIED_POOLS]
+pool_address,name,base_symbol,quote_symbol,launchpad_id,launchpad_label,age_hours,reserve_usd,volume_24h_usd,price_change_24h_pct,buys_24h,sells_24h,buy_ratio_pct,is_survived_10k,is_survived_50k,is_dump_alert,on_chain_verified,owner_program
+8pnaWamSxGpKpUPLfJyYEV6i1gQWL1y81TCNMZ481Ch,Santa dog / SOL,Santa dog,SOL,new_pools,Solana New Pools,0.07,28642.49,609.11,1.11,10,1,90.91,True,False,False,True,pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA
+7qJKuiyjz5xuCs6pE7pmNwpdZBBq6TYjnPzsT2bM68hw,0X10⁰ˣᶜ / SOL,0X10⁰ˣᶜ,SOL,new_pools,Solana New Pools,0.07,2151.2,963.3,-16.21,9,6,60.0,False,False,False,True,6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P
+7fT9KpfN1FfAxjgh2Xg7Tv6gSt2MKwEom5SSZuooXZfJ,0X10⁰ˣᶜ / SOL,0X10⁰ˣᶜ,SOL,new_pools,Solana New Pools,0.07,1697.19,159.53,7.32,2,1,66.67,False,False,False,True,6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P
+5ucad4wAdyrsmKN8ucv5rz8c1uqwjGBzdhAKscE6eaph,0X10⁰ˣᶜ / SOL,0X10⁰ˣᶜ,SOL,new_pools,Solana New Pools,0.07,1789.68,1270.18,20.06,12,10,54.55,False,False,False,True,6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P
+699sy67CvvY2Swb6gUgVxuABbHZRPSs9pH4QnjRFRcy7,Cupsey / Jordglob,Cupsey,Jordglob,new_pools,Solana New Pools,0.07,1058.33,0.83,0.83,1,1,50.0,False,False,False,True,6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P
+3Nx7fRiBLAfoi8Pw5tcacafyY7qhDWLgMiApb8ag7xjS,Jordglob / SOL,Jordglob,SOL,new_pools,Solana New Pools,0.07,17324.2,289.25,8.09,44,46,48.89,True,False,False,True,dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN
+4LsBa83jQVFBveVL1pQjJ9xQEN84D2bwMohVwjNQLN8L,ZCOIN / SOL,ZCOIN,SOL,new_pools,Solana New Pools,0.07,1644.99,695.9,-41.12,22,54,28.95,False,False,False,True,cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG
+A5bjHqck4acX5xhKeJjHCCLZa1FwnqaZthn2zyaVyzuP,0X10⁰ˣᶜ / SOL,0X10⁰ˣᶜ,SOL,new_pools,Solana New Pools,0.07,6512.8,11802.09,-33.22,190,107,63.97,False,False,False,True,pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA
+6uJHybF99Cr9X8oUqLG9MKa4i8CZwkMbioHXDeeRYgQd,DCTY / SOL,DCTY,SOL,new_pools,Solana New Pools,0.07,1327.69,141.41,81.97,16,11,59.26,False,False,False,True,6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P
+EG1mKPBdJZUVGpSu6N7vE4ZvKih3TwXEEGcbhLt4FmZq,shekel / SOL,shekel,SOL,new_pools,Solana New Pools,0.07,1504.35,14.91,0.0,1,0,100.0,False,False,False,True,6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P
+C2BAU2oQZvXMijPFMkMrBgR6tJJn2dH1WhE4ggrZ1Bjf,0X10⁰ˣᶜ / MSFTx,0X10⁰ˣᶜ,MSFTx,new_pools,Solana New Pools,0.07,3107.72,524.35,5.17,4,2,66.67,False,False,False,True,6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P
+3BX5TauoaHNiBZbpRV2HJCPhnqDWsn4H4JsuVDoL5Nkw,HEDGE / SOL,HEDGE,SOL,new_pools,Solana New Pools,0.07,5805.53,4027.83,14.71,41,7,85.42,False,False,False,True,dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN
+7XCh1wLHwSikUF3ZFxFkAtNGa3NnSPJAwJEvD9fn4i6a,BPCATE / SOL,BPCATE,SOL,new_pools,Solana New Pools,0.08,134.22,1019.2,-92.09,57,57,50.0,False,False,True,True,6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P
+Eb7S6JEXsHXoUMQU6wyjWj5AEC2fY3Cy9S5gmqZvViue,0X10⁰ˣᶜ / SOL,0X10⁰ˣᶜ,SOL,new_pools,Solana New Pools,0.08,0.0,16103.83,1063.55,145,70,67.44,False,False,False,True,6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P
+BGzbWujUncNDNo7XpnnFHMEYTXj5Wa9X3PqbL3PS16z3,0X10⁰ˣᶜ / SOL,0X10⁰ˣᶜ,SOL,new_pools,Solana New Pools,0.08,1662.89,5538.92,39.46,47,24,66.2,False,False,False,True,6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P
+3pgQTDYEYnAuAkirAuBa9LWNdAgM8ko8z1h2xeCVgLsv,34% / SOL,34%,SOL,new_pools,Solana New Pools,0.08,4111.76,813.22,-46.96,45,32,58.44,False,False,False,True,6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P
+3BzBq7tFoietRsSuWhE1N2QeyUXrXHp7jycwQF6aaB3X,sfsdf / SOL,sfsdf,SOL,new_pools,Solana New Pools,0.08,11852.9,746.73,549.7,26,12,68.42,True,False,False,True,6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P
+DCDo32WidGfEkJtTnS7tuqd12rsP8xDpisKWzmPYzDqf,PPALI / SOL,PPALI,SOL,new_pools,Solana New Pools,0.08,1015.59,235.1,0.08,7,6,53.85,False,False,False,True,dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN
+7oyHuPL96hScrR5yyNr9CYuuY2pcAFkBaPBBBygTBB5V,ULTRA / SOL,ULTRA,SOL,new_pools,Solana New Pools,0.08,200.87,601.79,-79.47,27,27,50.0,False,False,True,True,6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P
+G5ErKZqHCymEvHBVhH6azMF6UNNgjQDxYLgp6dBSxAhZ,Santa dog / SOL,Santa dog,SOL,new_pools,Solana New Pools,0.08,0.0,1742.69,-99.99,16,10,61.54,False,False,True,True,pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA
+FZ669zZq1HYf6Rn1GhMHca1AMWNksMbdvqCpE8b7qFYK,CI / SOL,CI,SOL,pump-fun,Pump.fun,3.36,0.0,43534.71,435.06,3271,24490,11.78,False,False,True,True,6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P
+62xgfG3AWwkZLtp85ts2hc6nwWE1TG3MoQxkCLsvoHRY,WIFSANTA / SOL,WIFSANTA,SOL,pump-fun,Pump.fun,9.17,3383.74,71064.07,196.43,1306,18398,6.63,False,False,True,True,6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P
+GaSm47pBfZnfc7q1qGcWRvKULwAZNGKp4fKKdh61x1Ma,SXM / SPCX,SXM,SPCX,pump-fun,Pump.fun,95.24,9074.97,23293.05,5.74,537,15847,3.28,False,False,True,True,6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P
+H7hujhe5U5WTp7JGTtQJdhD9TuhW46h8cAMuU8aiFPmw,IGNORE / NVDAx,IGNORE,NVDAx,pump-fun,Pump.fun,10.46,2946.37,198124.37,-13.17,3430,2970,53.59,False,False,False,True,6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P
+8rv5cqSnjLrQ4BbCK6GnRGuAXq9mN3HwrWTu2HSrYoow,QTC / SOL,QTC,SOL,pump-fun,Pump.fun,1.98,0.0,122822.11,1287.1,3955,1572,71.56,False,False,False,True,6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P
+aVa45kXKRnY49fbfxoVqRimqeyQPEUTpmp8fVAEWwue,2FA / SOL,2FA,SOL,pump-fun,Pump.fun,9.78,0.0,140676.44,587.43,3420,2103,61.92,False,False,False,True,6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P
+6nhBWSc6VgojM2sShNYw2NcYtB9qVkgsJ5mwXxNX5tjs,Lucy / SOL,Lucy,SOL,pump-fun,Pump.fun,8.99,3974.02,139923.12,79.52,3238,2189,59.66,False,False,False,True,6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P
+6r37hH9FW5YPAyczfMysDPMoQbnfNBKttfryycgxeKm6,s/acc / SPCX,s,acc,pump-fun,Pump.fun,6.57,6581.98,205824.62,111.37,3236,2008,61.71,False,False,False,True,6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P
+D2Z8KjZsD5Szy9mMf4nY74tZFuP34yHZ5BCynwjRtoS1,PQCMINE / SOL,PQCMINE,SOL,pump-fun,Pump.fun,21.42,2013.53,115995.92,-50.92,2466,2765,47.14,False,False,True,True,6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P
+9ovP4DfM51ui3UZa1nfmwxnDb5yuRqn3T1n3jcK5Ebq7,LaBRADOR / SOL,LaBRADOR,SOL,pump-fun,Pump.fun,15.71,2163.35,153178.56,10.12,2862,2230,56.21,False,False,False,True,6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P
+F1Pfp5LcYYhL425KCz7RjzdTjfcEnbU1UZeNAcThKTCU,ELON / WBTC,ELON,WBTC,pump-fun,Pump.fun,7.54,0.0,199092.15,1007.23,2850,2119,57.36,False,False,False,True,6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P
+9WRjoWB8YAtkLBX9PesYXM9zZoaWN1FBA8ogd27zTgZ6,JORDGLOB / SOL,JORDGLOB,SOL,pump-fun,Pump.fun,19.84,2459.79,167598.54,69.01,2744,2219,55.29,False,False,False,True,6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P
+Am5nXxc2UeqzdSP6SVeh2KHADjZFoJQuoewPMHjRSYDs,KROG / SOL,KROG,SOL,pump-fun,Pump.fun,5.42,0.0,110204.45,201.02,3360,1562,68.26,False,False,False,True,6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P
+29zMmSfoRDnWLvE9dZE6tG7EeFCSvB86ovMyvC7GNaJT,ZP / SOL,ZP,SOL,pump-fun,Pump.fun,5.35,0.0,135426.82,886.48,2885,2033,58.66,False,False,False,True,6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P
+BD414P3Htfik2p43iaZP242oxq8zCKHeKJgGtrtgFtJo,BTC / SOL,BTC,SOL,pump-fun,Pump.fun,9.15,0.0,140654.17,199.65,2779,1927,59.05,False,False,False,True,6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P
+FDUVNaqtAfqCAbevbGfvpwtFoa2uLz2JqLCptUf7kCUX,souper / SOL,souper,SOL,pump-fun,Pump.fun,19.8,1664.89,139868.63,3.04,2700,1956,57.99,False,False,False,True,6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P
+7v8FJL1aGhJVgJHjpYxCRWQCh3ksmMVEmxr2vwXkH1im,monke / SOL,monke,SOL,pump-fun,Pump.fun,3.66,0.0,131494.34,554.91,2575,1994,56.36,False,False,False,True,6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P
+9zTBrYphswFQxScAtmheL3FJFDjRAxjyysR3ZGfpbaC3,MINECRAFT2 / MSFTx,MINECRAFT2,MSFTx,pump-fun,Pump.fun,22.66,2622.22,117206.69,-50.76,2542,1941,56.7,False,False,True,True,6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P
+EGGLTxZzhmHrY1HqoCEH2yMXqKhGx6xubZT9amVcNvkq,Jordglob / SOL,Jordglob,SOL,pump-fun,Pump.fun,4.74,2333.52,155936.41,40.2,2611,1826,58.85,False,False,False,True,6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P
+FGSbf3GD3KWNpWJYgbMws4Pc6rWMfzaTcc5N48apXn9,GI / GLDx,GI,GLDx,pump-fun,Pump.fun,18.82,2947.4,185088.82,16.01,2582,1821,58.64,False,False,False,True,6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P
+43gS1ZQJAFQYhnJcunkWrKxENaDgQYaPm1aCVTKBRC5R,MARS / SOL,MARS,SOL,pumpswap,PumpSwap,25.8,26449.81,909835.85,-81.65,191528,108525,63.83,True,False,True,True,pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA
+BX46tros75c1U3yJTWMbiMA5PhxmC2W9wwycCPaJ89oR,VIDA / SOL,VIDA,SOL,pumpswap,PumpSwap,45.31,2083311.41,980415.74,18.52,94447,76327,55.31,True,True,False,True,pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA
+DTa2dU78o4giffvDbNBavcQcBto9a5roAwiY5d8USDuo,S-CLAUDIA / SOL,S-CLAUDIA,SOL,pumpswap,PumpSwap,28.09,2175.76,1528443.28,-99.88,126895,34173,78.78,False,False,True,True,pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA
+GhDZwoGGFveRbwbJtAWBNj3n4bPtXi3gAFyUqz5bx3Uc,VIDA / SOL,VIDA,SOL,pumpswap,PumpSwap,29.09,1560981.34,1097567.53,67.25,83756,53659,60.95,True,True,False,True,pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA
+HcnmUwDt3bFLAQSyBbkaw7rN72KGH1pd6UnjxYjGiqjN,QEPE / SOL,QEPE,SOL,pumpswap,PumpSwap,9.38,112499.45,2065155.71,778.44,92545,32034,74.29,True,True,False,True,pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA
+BpKmRtLnAgkDfgXaYZBU31rCBiJcJp799MfQZxvN5Yn3,PENDINK / SOL,PENDINK,SOL,pumpswap,PumpSwap,20.91,1388.45,140386.0,-95.18,46718,48127,49.26,False,False,True,True,pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA
+DNbigxWkHfPoV3e2VXgdAFD1vNHu1tkhNB7qBxYAUFgc,FUNNY / SOL,FUNNY,SOL,pumpswap,PumpSwap,62.92,34688.73,64844.46,-2.08,47421,45577,50.99,True,False,False,True,pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA
+EsghL3sRhB8GjgjPV2Jv5hfmYjY5VskBR6s9Kf1pkLmR,Jordglob / SOL,Jordglob,SOL,pumpswap,PumpSwap,4.5,26605.8,3158180.82,308.23,58499,31886,64.72,True,False,False,True,pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA
+BJ95wP5e4RmLJVcGd1KCG2L8k4tsSCQuik9DhBTGaGwv,ABR / SOL,ABR,SOL,pumpswap,PumpSwap,75.07,112331.36,11699.6,48.32,84462,11,99.99,True,True,False,True,pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA
+5W6CGq7jiewkQke8wjH6iL5ZSFCmJ6ycUxkCbrUSMhVt,BUFFETTINU / SOL,BUFFETTINU,SOL,pumpswap,PumpSwap,18.32,0.0,39414587.08,52.3,52099,31328,62.45,False,False,False,True,pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA
+FmqxfJ7kW6qUmyAj5JL6C9VgRBJhrnVvWfRS3q41wWDH,GOTF / SOL,GOTF,SOL,pumpswap,PumpSwap,38.31,749412.41,214450.86,51.8,63335,17418,78.43,True,True,False,True,pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA
+cb4GFRgEitfu5qtxfRMiqzsaVPwgbD3HEor4cs2jFpn,QI / SOL,QI,SOL,pumpswap,PumpSwap,1344.79,146469.06,4935911.42,172.05,40065,33207,54.68,True,True,False,True,pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA
+4xhLMdWLPbwpjRhrCxz2XhjGzWMTFtqNzQNLPKYVRahX,Chadmas / SOL,Chadmas,SOL,pumpswap,PumpSwap,95.02,32944.74,33930.03,-7.41,43714,29135,60.01,True,False,False,True,pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA
+CE61pBLfoeT5i2Kv498MHzhEPGwFNQ11ip3Zkkdx6Nfp,ACR / SOL,ACR,SOL,pumpswap,PumpSwap,6.73,4570987.94,2375627.96,15188240.12,34477,37229,48.08,True,True,False,True,pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA
+5g4VqvwQkthhaqKLZeL7JzUkvxSKRXoVncozyB1c9797,SNOWFALL / SOL,SNOWFALL,SOL,pumpswap,PumpSwap,32.99,3862.96,35618.29,-26.71,34785,34922,49.9,False,False,False,True,pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA
+9WYTL4vHiEuMaou7HmYsK5kC7cCW43NLdu4B62gHS5NC,ACR / SOL,ACR,SOL,pumpswap,PumpSwap,23.22,398846.94,250362.44,119161.61,63283,1071,98.34,True,True,False,True,pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA
+F1Nf1sxuQdMMqRUaZKwqwb6amYHxH8EfZfscXR3gedE6,Suki / SOL,Suki,SOL,pumpswap,PumpSwap,20.43,1345.26,123794.2,-95.53,30564,31996,48.86,False,False,True,True,pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA
+2dXEYmGyvZ2ydU7ScKKHvnxo8GG6HtNhnS8RvVqmeu7N,PQC Panic / SOL,PQC Panic,SOL,pumpswap,PumpSwap,11.43,0.0,23515019.29,1303.1,43524,17929,70.82,False,False,False,True,pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA
+BPWKN3UFhjHoTQsXRexFP5cbN72eQeSzqp49eqoK5TSe,Epstein Files / SOL,Epstein Files,SOL,pumpswap,PumpSwap,25.91,1417.89,169440.79,-98.73,29949,26998,52.59,False,False,True,True,pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA
+CUNdrgXiAL4vNEgL1Mi9bviaHs3kioxuczBpS8gVJXeC,PASCAL / SOL,PASCAL,SOL,pumpswap,PumpSwap,11.37,0.09,25939225.72,156.47,31500,25194,55.56,False,False,False,True,pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA
+97GBZnN9ADFPx8twvrgeJWZA4xsfYi2nEUSpQekEhMn3,SQL / hSOL,SQL,hSOL,raydium-launchlab,Raydium LaunchLab,4.83,1982.02,62186.9,-19.96,1155,957,54.69,False,False,False,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+3TP6tkRA1pwfKm7iJiwCYTTXUPZufNGTr3PcJEWvJ16s,LOOP / SOL,LOOP,SOL,raydium-launchlab,Raydium LaunchLab,17.06,2013.65,41125.49,-20.94,1187,612,65.98,False,False,False,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+Ca9uGhxrPH41HhzhKYcG9PP2fNwKzxgFshh1JhmpWq4M,OPCAT / SOL,OPCAT,SOL,raydium-launchlab,Raydium LaunchLab,4.8,2651.85,49332.22,26.9,710,570,55.47,False,False,False,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+8PSwc26WEo9uwpqv8po3eNcym5nViFra5qcj5z12UXWv,QSL / SOL,QSL,SOL,raydium-launchlab,Raydium LaunchLab,12.12,2031.15,45108.84,-55.82,621,512,54.81,False,False,True,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+H1BZvGbdNiFKH5trH1bXxveAUUcuoVXonJaRWRg2Rn7T,STOQ / SOL,STOQ,SOL,raydium-launchlab,Raydium LaunchLab,23.91,2152.63,40856.87,-56.46,536,485,52.5,False,False,True,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+7ymMshtNzpcwDYmdekLuSS7ctH4ofgK4ruwDEdHF3Lbu,APEX / SOL,APEX,SOL,raydium-launchlab,Raydium LaunchLab,3.03,2305.69,40436.86,-51.57,442,462,48.89,False,False,True,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+F7gztwq8UwQP9AZ5j89LDcUpC72qxfDvWcKqsT1rL58g,PQC / hSOL,PQC,hSOL,raydium-launchlab,Raydium LaunchLab,4.79,1952.98,29282.21,-32.99,389,423,47.91,False,False,False,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+Ft8aVwLuWorbASm5uG84WYcVh8y9AgGAQXFNTjg9qA1a,ZOL / hSOL,ZOL,hSOL,raydium-launchlab,Raydium LaunchLab,4.62,1993.58,22610.04,-25.91,421,326,56.36,False,False,False,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+7DQxu1ngkhLaBA4f7jA1G85ECeV85L14W2gGXbqs82z4,ANALOS / SOL,ANALOS,SOL,raydium-launchlab,Raydium LaunchLab,16.86,3183.13,24494.8,13.08,382,350,52.19,False,False,False,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+3tqsXHSbiPhRWyk1SyCV4QosepYUQvALZ4FazkSHa2WQ,ZOL / hSOL,ZOL,hSOL,raydium-launchlab,Raydium LaunchLab,4.57,1927.29,18364.81,-9.96,340,284,54.49,False,False,False,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+4chEgxUC8ZJLTE5Ceq4mcGMt85VVwFuHE8wozqXtW5RV,KAIRO / SOL,KAIRO,SOL,raydium-launchlab,Raydium LaunchLab,14.45,2427.41,21607.31,17.72,356,263,57.51,False,False,False,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+26EHTVchcvU5iuciULHQQqH5Rf8kukDHyS6EKxy2mYSM,STARKCHY / STRK,STARKCHY,STRK,raydium-launchlab,Raydium LaunchLab,4.71,4753.32,19586.17,128.58,369,218,62.86,False,False,False,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+7M5ohzesUoBLWB1opXjyZibFd5zxfXPG3twRqms53LHA,Qpad / USDC,Qpad,USDC,raydium-launchlab,Raydium LaunchLab,8.38,0.0,24714.42,483.77,341,157,68.47,False,False,False,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+4ncCj7RFw354yJhjxkAXRmYnjctmCuHJFHuArAEXkWhY,ENCRYPT / SOL,ENCRYPT,SOL,raydium-launchlab,Raydium LaunchLab,40.21,4780.91,15739.04,-16.04,319,163,66.18,False,False,False,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+FsNN9buAhwk7BPTiTFFckXSbBQXdhx9cSSWEkc6VgnLy,TCAT / hSOL,TCAT,hSOL,raydium-launchlab,Raydium LaunchLab,4.57,1847.84,18427.57,-28.8,243,236,50.73,False,False,False,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+8k2gpq3ysezhrgRSuwDZs9Uzhy6XyMzw19zhM6WAuiY1,QCAT / SOL,QCAT,SOL,raydium-launchlab,Raydium LaunchLab,13.24,1934.88,17079.7,-2.24,208,255,44.92,False,False,False,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+7tyMxNLhTJW3LxeXkDEjaoWSEPxa8EppNf4bQLEVGuSo,HELIVEIL / SOL,HELIVEIL,SOL,raydium-launchlab,Raydium LaunchLab,4.36,0.0,20639.17,1466.13,277,185,59.96,False,False,False,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+J8JR1gjVqQmXdaCdaAPia7X5riS67zdXWp7VD71J1wR3,TB / SOL,TB,SOL,raydium-launchlab,Raydium LaunchLab,18.62,1978.71,12011.44,-46.11,202,207,49.39,False,False,False,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+sPG5HLtuFzqLu96BfBx9xAyrqCZZgSMs7BdbcJVERrr,PQD / DOGE,PQD,DOGE,raydium-launchlab,Raydium LaunchLab,4.71,2361.18,17851.97,19.21,221,178,55.39,False,False,False,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+G2Y2nJRBNG35Sus7VQFzKMYETaucwXAVXiTd5e2MTuni,AURA / SOL,AURA,SOL,raydium-launchlab,Raydium LaunchLab,10.07,1883.31,9999.08,-31.86,207,165,55.65,False,False,False,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+7MqcBfFB1aEyounj6k6RbRvsHCFcu7eUFuiA28kPLKsT,SUNSHINE / SOL,SUNSHINE,SOL,meteora-dbc,Meteora DBC,15.3,0.0,4134.65,38.47,1229,563,68.58,False,False,False,True,dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN
+FAPQT24hbrCSg2q5jiSWfDdjcXoQtMuy1Q3b5SvcoNC2,QBIT / SOL,QBIT,SOL,meteora-dbc,Meteora DBC,3.77,0.0,7887.58,609.54,784,918,46.06,False,False,False,True,dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN
+7UmYAwx27jrKee1tUoY9wWXWP4s4nS496ciV4Eiksdd5,ONE / SOL,ONE,SOL,meteora-dbc,Meteora DBC,12.43,0.0,73760.72,1345.06,1020,634,61.67,False,False,False,True,dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN
+4vmdDgRHMSYWpo57zRsaGDdLGp5whae63ydBDRfD6Emk,qascade / SOL,qascade,SOL,meteora-dbc,Meteora DBC,15.27,0.0,58423.04,1320.22,912,619,59.57,False,False,False,True,dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN
+sJiZm4PLsSS96M5aVnWAW49eeCWnjDtGPGxyeZNd6FB,VIRUS / SOL,VIRUS,SOL,meteora-dbc,Meteora DBC,2.84,0.0,3567.53,147.79,702,777,47.46,False,False,False,True,dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN
+Da8u2dEMqaGu4ww9Dc8ZJbUgaB65U6SmQax5k3Tkeg5P,BTC / SOL,BTC,SOL,meteora-dbc,Meteora DBC,8.68,0.0,9805.05,268.04,675,671,50.15,False,False,False,True,dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN
+DxwdbYr44eUwUeWezZZYJytnTNuo9th1njWhDXA8yzQJ,UNITED / SOL,UNITED,SOL,meteora-dbc,Meteora DBC,9.86,0.0,9751.15,268.77,662,669,49.74,False,False,False,True,dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN
+GiHjo2RZRPcM9uKNu7hj5ZPu2zwziiatcijaosww5RmT,LAC / SOL,LAC,SOL,meteora-dbc,Meteora DBC,4.36,0.0,3184.71,18.34,624,669,48.26,False,False,False,True,dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN
+5DhnASa2WwRwoqQmoditb1yphoFDEa2gru1EaauWoYyp,INO / SOL,INO,SOL,meteora-dbc,Meteora DBC,15.27,0.0,12204.53,18.04,527,698,43.02,False,False,False,True,dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN
+6e1YSTHdk7N9UEYkykC3tw2hyovvsxeWf5cVTApchszK,jobcat / SOL,jobcat,SOL,meteora-dbc,Meteora DBC,16.72,0.0,12097.15,817.11,526,691,43.22,False,False,False,True,dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN
+FthqmtiBP4vvTeTQMzX5fskBNevVwjGDRvNthc2QeVVJ,BCAT / SOL,BCAT,SOL,meteora-dbc,Meteora DBC,13.7,0.0,12373.29,12.29,505,666,43.13,False,False,False,True,dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN
+4tfQE1mpAZY7XzgZNxenT6vBMK3fZ53L6kSr8SSC2BGx,QCAT / SOL,QCAT,SOL,meteora-dbc,Meteora DBC,13.73,2841.59,40209.04,10.8,639,475,57.36,False,False,False,True,dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN
+5LmiC6MbzERA1cmmBhV7t5eDpy8F6Ls78oYinSP59zib,QI / SOL,QI,SOL,meteora-dbc,Meteora DBC,17.02,0.0,7669.68,211.03,548,557,49.59,False,False,False,True,dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN
+A4JE2QjxqUBc9Z2CT7u2QwdPjmx58f1FLtayuDuFwgtP,LAC / SOL,LAC,SOL,meteora-dbc,Meteora DBC,4.12,0.0,5511.23,600.56,497,585,45.93,False,False,False,True,dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN
+GQXszxgzRx1PhnAmYd7Y2o6m2eoc6goWQV9yjVV3oJcB,goldcoin / SOL,goldcoin,SOL,meteora-dbc,Meteora DBC,22.17,0.0,6408.91,53.81,490,500,49.49,False,False,False,True,dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN
+5U5QGGCj4wGSASyg1R4tcaSHgAykXBwxQ3iPFXYyVtdT,Jordglob / SOL,Jordglob,SOL,meteora-dbc,Meteora DBC,2.91,0.0,4834.42,54.39,432,530,44.91,False,False,False,True,dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN
+UekJUtGZehrcTJWJ9oSgEJDDoNu9ckWagqTQeKzfV2g,ZCAT / SOL,ZCAT,SOL,meteora-dbc,Meteora DBC,13.46,0.0,7146.98,268.82,478,483,49.74,False,False,False,True,dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN
+F8wqhy5Y11EoSJqEAZLZDth7CHwjvjTytZPKXZ2NHiUb,Honeytoken / SOL,Honeytoken,SOL,meteora-dbc,Meteora DBC,13.17,0.0,10929.54,16.14,408,541,42.99,False,False,False,True,dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN
+7djEMRMADuZ2saaQi6kXzGVeRHk2A8HKn2D2yM3iEpjL,CATHOLDEM / SOL,CATHOLDEM,SOL,meteora-dbc,Meteora DBC,6.05,0.0,10143.95,832.49,412,531,43.69,False,False,False,True,dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN
+8PkrB6hDT5GyCMpWLaJk5cf9P8QiTg9sBdZBEZ2uB7Kd,ClownFlare / SOL,ClownFlare,SOL,meteora-dbc,Meteora DBC,9.02,0.0,9735.28,817.51,407,533,43.3,False,False,False,True,dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN
+AHhsdFKz8Vsy2ANmezWmzsSTv1GxqsLQZqandum1u4Q6,SRC / WBTC,SRC,WBTC,letsbonk-fun,LetsBonk.fun,7.5,2310.41,65814.13,-26.59,915,904,50.3,False,False,False,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+9CTUaxtiBFTfz37rQRvdzKpfe3Ax8UjJGSoEZwcrAuSU,QBTC / WBTC,QBTC,WBTC,letsbonk-fun,LetsBonk.fun,8.23,1908.32,18919.35,-35.65,417,392,51.55,False,False,False,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+6TYdeJuyV6otnpBoDLNuJx1s4MccHN8deo943Xu4p1ck,SFC / WBTC,SFC,WBTC,letsbonk-fun,LetsBonk.fun,23.03,2009.31,33278.19,-31.68,442,340,56.52,False,False,False,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+5wxMuosTuT5senBeo7ca1UGYXN8DJFQK68fXcYrdKjDZ,COGE / Bonk,COGE,Bonk,letsbonk-fun,LetsBonk.fun,22.33,0.0,29919.16,1020.28,445,269,62.32,False,False,False,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+55waMq69aTNqCrQH3YBphnN41thjaNNEW2nPLfTeviGQ,BTC / SOL,BTC,SOL,letsbonk-fun,LetsBonk.fun,9.05,0.0,27382.93,1255.82,336,269,55.54,False,False,False,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+E7iUJcgdWDmrhNEzqNy9UkaEvjdq8N2MqKQYXQLtUZf5,SFC / WBTC,SFC,WBTC,letsbonk-fun,LetsBonk.fun,8.2,1861.28,13544.72,-40.24,255,206,55.31,False,False,False,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+AqodJJc7wBhZkaLQ31LSjMXJX4BHuaPyRTLAc69cYutH,QBTC / WBTC,QBTC,WBTC,letsbonk-fun,LetsBonk.fun,8.24,1869.45,15617.39,-42.19,269,179,60.04,False,False,False,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+FoYpguWfS2pUMev1QheLZrieX881HRxTgTLW5stAktMD,SAFE / WBTC,SAFE,WBTC,letsbonk-fun,LetsBonk.fun,23.19,2023.18,27989.37,-17.68,243,205,54.24,False,False,False,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+AxBuV1SD2g1DZe3pMLyFWLX8tSFVPiQyMSWbqbyAbYDf,SCR / WBTC,SCR,WBTC,letsbonk-fun,LetsBonk.fun,1.21,1934.95,14748.98,-15.01,181,132,57.83,False,False,False,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+5ZVsQBR7utkN8joM8yvLZRGc5JzBTHKUBX5KiFiXhB1a,LMEOW / SOL,LMEOW,SOL,letsbonk-fun,LetsBonk.fun,11.82,1890.84,11724.14,-37.99,144,166,46.45,False,False,False,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+C5cfbn4fwXZKGfwh3TBSd2QYgRZYrE8y2ZW8WuopevBa,SAFE / WBTC,SAFE,WBTC,letsbonk-fun,LetsBonk.fun,23.21,60270642.44,15598.0,-3.15,190,113,62.71,True,True,False,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+HYL52aAcpupVd5QiZsoBY22GuFFAfwqxsmngEpmwWvUC,SFC / WBTC,SFC,WBTC,letsbonk-fun,LetsBonk.fun,23.1,0.0,23800.6,999.42,194,92,67.83,False,False,False,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+BRCHrSjvhzrsXUN6E2YrEH6kaDuDSHXJAWofwrNs271e,柴犬貓 / Bonk,柴犬貓,Bonk,letsbonk-fun,LetsBonk.fun,22.33,2088.41,12525.35,-15.5,126,155,44.84,False,False,False,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+D9r4qBWm9gZ4pR3LyCxD4Jfq2neNav4opLAkzK3PGv7U,SCT / WBTC,SCT,WBTC,letsbonk-fun,LetsBonk.fun,7.51,1881.67,13309.76,-38.38,118,119,49.79,False,False,False,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+2gLDfVdqzFCaZ134PsGfuiHDFtEaXmut6iB7dqKPvgh5,SFC / WBTC,SFC,WBTC,letsbonk-fun,LetsBonk.fun,23.11,2041.3,8931.8,-12.57,96,115,45.5,False,False,False,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+8LiMejgEXMTqBenzx16gvr3PrZwFDbTXMLzkymJjHbPc,ELON / WBTC,ELON,WBTC,letsbonk-fun,LetsBonk.fun,7.51,1868.19,9778.49,-20.34,101,100,50.25,False,False,False,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+6KA5J7QgME9FCfM1vwK1WsZTKeUNcX2vdw84AgFv8PXk,SFC / WBTC,SFC,WBTC,letsbonk-fun,LetsBonk.fun,23.07,2097.24,3999.99,-14.36,84,116,42.0,False,False,False,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+4XcqjoD62bibfyJMx72uQ5HUu6AwVP1z7UEXKrHSPfx5,STC / WBTC,STC,WBTC,letsbonk-fun,LetsBonk.fun,7.52,1878.23,13158.45,-18.22,110,84,56.7,False,False,False,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+1Uze9sU3fLdHafKwJPzMjCEhxseKLPahts52Bf5ovrg,ABTC / WBTC,ABTC,WBTC,letsbonk-fun,LetsBonk.fun,7.47,2017.0,9246.08,13.6,76,87,46.63,False,False,False,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
+GpUwnfpk4nDwjyiByiB1v4xLZuAYxCuhnmPUfoZnawiA,ABTC / WBTC,ABTC,WBTC,letsbonk-fun,LetsBonk.fun,7.48,1872.71,10160.4,-22.04,67,85,44.08,False,False,False,True,LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj
